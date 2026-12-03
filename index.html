@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 · Atoms, Molecules & Ions — Interactive Lecture</title>
+<meta name="description" content="An interactive walkthrough of General Chemistry Chapter 2: Dalton's theory, subatomic particles, isotopes, the periodic table, ions, formulas and chemical nomenclature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+
+<nav class="sidebar" id="sidebar">
+  <div class="brand">⚛ Chapter 2<small>Atoms, Molecules &amp; Ions</small></div>
+  <a class="nav-link" href="#dalton"><span class="num">1</span>Dalton's Theory</a>
+  <a class="nav-link" href="#particles"><span class="num">2</span>Subatomic Discoveries</a>
+  <a class="nav-link" href="#models"><span class="num">3</span>Atomic Models</a>
+  <a class="nav-link" href="#isotopes"><span class="num">4</span>Z, A &amp; Isotopes</a>
+  <a class="nav-link" href="#ptable"><span class="num">5</span>Periodic Table</a>
+  <a class="nav-link" href="#molecules"><span class="num">6</span>Molecules &amp; Ions</a>
+  <a class="nav-link" href="#formulas"><span class="num">7</span>Chemical Formulas</a>
+  <a class="nav-link" href="#ionic"><span class="num">8</span>Ionic Compounds</a>
+  <a class="nav-link" href="#naming"><span class="num">9</span>Naming Compounds</a>
+  <a class="nav-link" href="#acids"><span class="num">10</span>Acids &amp; Bases</a>
+  <a class="nav-link" href="#hydrates"><span class="num">11</span>Hydrates &amp; Common Names</a>
+  <a class="nav-link" href="#quiz"><span class="num">★</span>Final Quiz</a>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <span class="tag">GENERAL CHEMISTRY · CHAPTER 2</span>
+  <h1>Atoms, Molecules, and Ions</h1>
+  <p>From Dalton's indivisible spheres to naming oxoanions: an interactive walkthrough of the lecture. Every <b>⚡ Interactive</b> box is something you can click, drag or try out. A quiz at the end checks what you've learned.</p>
+  <div class="btn-row" style="margin-top:16px">
+    <a class="btn primary" href="./chapter2_anki_flashcards.csv" download="chapter2_anki_flashcards.csv" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px">📥 Download Anki Flashcards (.csv)</a>
+    <a class="btn" href="#quiz" style="text-decoration:none">★ Jump to Final Quiz</a>
+  </div>
+  <div class="roadmap">
+    <a href="#dalton"><b>1 · Dalton's Theory</b><span>Postulates &amp; mass laws</span></a>
+    <a href="#particles"><b>2 · Subatomic Discoveries</b><span>CRT, Millikan, radioactivity</span></a>
+    <a href="#models"><b>3 · Atomic Models</b><span>Thomson → Rutherford → Chadwick</span></a>
+    <a href="#isotopes"><b>4 · Z, A &amp; Isotopes</b><span>Build your own atom</span></a>
+    <a href="#ptable"><b>5 · Periodic Table</b><span>Metals, groups, common ions</span></a>
+    <a href="#molecules"><b>6 · Molecules &amp; Ions</b><span>Cations, anions, polyatomics</span></a>
+    <a href="#formulas"><b>7 · Formulas</b><span>Molecular vs empirical</span></a>
+    <a href="#ionic"><b>8 · Ionic Compounds</b><span>Formula builder</span></a>
+    <a href="#naming"><b>9 · Nomenclature</b><span>Stock system, prefixes</span></a>
+    <a href="#acids"><b>10 · Acids &amp; Bases</b><span>-ic, -ous, per-, hypo-</span></a>
+    <a href="#hydrates"><b>11 · Hydrates</b><span>Common names</span></a>
+    <a href="#quiz"><b>★ Final Quiz</b><span>Test yourself</span></a>
+  </div>
+</header>
+
+<!-- ================= 1. DALTON ================= -->
+<section class="chapter" id="dalton">
+  <h2><span class="badge">1</span>Dalton's Atomic Theory (1808)</h2>
+  <p class="lead">John Dalton proposed the first modern theory of matter. Click a postulate to see what we now know about it.</p>
+
+  <div class="grid2" id="postulates"></div>
+
+  <div class="grid2">
+    <div class="card inter">
+      <h3>Law of Multiple Proportions</h3>
+      <p class="muted">If two elements form more than one compound, the masses of one element that combine with a <b>fixed mass</b> of the other are in a <b>ratio of small whole numbers</b>.</p>
+      <div class="btn-row" id="mpButtons"></div>
+      <div id="mpBars"></div>
+      <div class="note good" id="mpRatio"></div>
+    </div>
+    <div class="card inter">
+      <h3>Law of Conservation of Mass</h3>
+      <p class="muted">Matter is neither created nor destroyed. In a chemical reaction atoms are only <b>rearranged</b>, so total mass stays the same.</p>
+      <div class="btn-row" id="comButtons"></div>
+      <div id="comView"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. PARTICLES ================= -->
+<section class="chapter" id="particles">
+  <h2><span class="badge">2</span>Discovering Subatomic Particles</h2>
+  <p class="lead">Dalton said atoms were indivisible. Experiments around 1900 showed that atoms contain even smaller particles.</p>
+
+  <div class="card inter">
+    <h3>J. J. Thomson's Cathode Ray Tube: discovery of the electron (Nobel Prize 1906)</h3>
+    <p class="muted">Cathode rays travel from the negative <b>cathode</b> to the positive <b>anode</b>. Switch the fields on and off to see where the beam hits the screen. The way it bends shows that the rays are <b>negatively charged particles</b>: electrons.</p>
+    <svg class="sim" id="crt" viewBox="0 0 800 300"></svg>
+    <div class="btn-row">
+      <button id="crtE">Electric field: OFF</button>
+      <button id="crtB">Magnetic field: OFF</button>
+    </div>
+    <div class="note" id="crtMsg"></div>
+  </div>
+
+  <div class="card inter">
+    <h3>Millikan's Oil-Drop Experiment: charge of the electron (Nobel Prize 1923)</h3>
+    <div class="grid2">
+      <div>
+        <p class="muted">Millikan watched charged oil droplets hanging in an electric field. Every drop's charge was a <b>whole-number multiple</b> of one smallest charge, the charge of one electron. Measure some drops yourself:</p>
+        <div class="btn-row"><button class="primary" id="dropBtn">💧 Measure a drop</button><button id="dropReset">Reset</button></div>
+        <table class="data" id="dropTable"><thead><tr><th>#</th><th>Measured charge (C)</th><th>÷ 1.6022×10⁻¹⁹</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div>
+        <canvas id="oilCanvas" width="400" height="260"></canvas>
+        <div class="result">
+          <div>Thomson measured the charge-to-mass ratio: <span class="formula">e/m = −1.76 × 10⁸ C/g</span></div>
+          <div>Millikan measured: <span class="formula">e = −1.6022 × 10⁻¹⁹ C</span></div>
+          <div style="margin-top:8px">⇒ <b>mass of e⁻</b> = <span class="formula">(−1.60 × 10⁻¹⁹ C) ÷ (−1.76 × 10⁸ C/g) = <b style="color:var(--good)">9.10 × 10⁻²⁸ g</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Types of Radioactivity</h3>
+    <p class="muted"><b>Radioactivity</b> is when an unstable nucleus gives off energy and particles to become more stable. Radiation from a source such as uranium is passed between two charged plates:</p>
+    <canvas id="radCanvas" width="800" height="300"></canvas>
+    <div class="btn-row"><button id="radField" class="on">Plates: ON</button></div>
+    <div class="grid3">
+      <div class="result"><b style="color:#ff9f43">α (alpha) particles</b><br><span class="muted">Positive (+2), heavy (He nuclei). They bend slightly <b>away from the + plate</b>, toward the − plate.</span></div>
+      <div class="result"><b style="color:#54a0ff">β (beta) particles</b><br><span class="muted">Electrons (−1), very light. They bend sharply <b>away from the − plate</b>, toward the + plate.</span></div>
+      <div class="result"><b style="color:#a3ff6b">γ (gamma) rays</b><br><span class="muted">High-energy rays with <b>no charge</b>. They are not deflected by an external field.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. MODELS ================= -->
+<section class="chapter" id="models">
+  <h2><span class="badge">3</span>Atomic Models: Thomson → Rutherford → Chadwick</h2>
+  <p class="lead">An <b>atomic model</b> is a scientist's picture of how an atom is built. Each new experiment improved the picture.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>🍉 Thomson's "Watermelon" Model</h3>
+      <ul>
+        <li>An atom is a <b>positively charged sphere</b> with electrons embedded in it.</li>
+        <li>The atom as a whole is <b>electrically neutral</b> because the positive and negative charges are equal in size.</li>
+        <li>Like a watermelon: the <b>red part</b> is the positive charge and the <b>seeds</b> are the electrons.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>☀ Rutherford's Nuclear Model (Nobel Prize 1908)</h3>
+      <ul>
+        <li>The atom's positive charge is packed into a tiny, dense <b>nucleus</b>.</li>
+        <li><b>Protons (p⁺)</b> have a charge equal and opposite to the electron's.</li>
+        <li>Most of the atom is <b>empty space</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Rutherford's Gold-Foil Experiment</h3>
+    <p class="muted">Fire α-particles at thin gold foil. Switch models and compare the results each one predicts with what Rutherford actually saw.</p>
+    <div class="btn-row">
+      <button id="gfThomson">Thomson model</button>
+      <button id="gfRuth" class="on">Rutherford model</button>
+      <button class="primary" id="gfBurst">Fire 200 α-particles</button>
+      <button id="gfReset">Reset counts</button>
+    </div>
+    <canvas id="goldCanvas" width="800" height="380"></canvas>
+    <div class="stats">
+      <div class="stat"><b id="gfPass">0</b><span>Passed straight through<br>⇒ atom is mostly empty space</span></div>
+      <div class="stat"><b id="gfSmall">0</b><span>Deflected a little<br>⇒ positive charge is concentrated</span></div>
+      <div class="stat"><b id="gfBack">0</b><span>Bounced back<br>⇒ nucleus is tiny but dense</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card inter">
+      <h3>How small is the nucleus?</h3>
+      <p class="muted">Atomic radius ÷ nuclear radius ≈ <b>10⁵</b>. "If an atom were the size of a sports stadium, the nucleus would be a marble." Pick a nucleus size:</p>
+      <input type="range" id="nucSize" min="0.1" max="10" step="0.1" value="2">
+      <div class="analogy">
+        <div class="center"><div id="nucDot" style="background:var(--warn);border-radius:50%;margin:auto"></div><div class="muted">Nucleus: <b id="nucVal">2 cm</b></div></div>
+        <div class="big">→</div>
+        <div class="center"><div class="big" id="atomVal">2,000 m</div><div class="muted">distance to the nearest electron</div></div>
+      </div>
+      <div class="note" id="atomCompare"></div>
+    </div>
+    <div class="card">
+      <h3>Chadwick: the Neutron (1932; Nobel Prize 1935)</h3>
+      <p>Chadwick bombarded <b>beryllium</b> with α-particles. The metal gave off neutral, highly penetrating radiation made of particles about as heavy as protons: <b>neutrons (n)</b>, with charge = 0.</p>
+      <div class="note">This solved the mass puzzle. He has 2 p and H has 1 p, but He is <b>4×</b> as heavy as H, not 2×. Helium also contains <b>2 neutrons</b>, so the mass ratio is 4 : 1.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Properties of Subatomic Particles (Table 2.1)</h3>
+    <table class="data">
+      <thead><tr><th>Particle</th><th>Mass (g)</th><th>Charge (C)</th><th>Charge unit</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td>Electron (e⁻)</td><td>9.10938 × 10⁻²⁸</td><td>−1.6022 × 10⁻¹⁹</td><td>−1</td><td>Outside the nucleus</td></tr>
+        <tr><td>Proton (p⁺)</td><td>1.67262 × 10⁻²⁴</td><td>+1.6022 × 10⁻¹⁹</td><td>+1</td><td>Nucleus</td></tr>
+        <tr><td>Neutron (n)</td><td>1.67493 × 10⁻²⁴</td><td>0</td><td>0</td><td>Nucleus</td></tr>
+      </tbody>
+    </table>
+    <div class="note">mass p ≈ mass n ≈ <b>1840 ×</b> mass e⁻</div>
+  </div>
+</section>
+
+<!-- ================= 4. ISOTOPES ================= -->
+<section class="chapter" id="isotopes">
+  <h2><span class="badge">4</span>Atomic Number, Mass Number &amp; Isotopes</h2>
+  <div class="grid3">
+    <div class="card"><h3>Atomic number (Z)</h3>= number of <b>protons</b> in the nucleus. Z tells you which element it is.</div>
+    <div class="card"><h3>Mass number (A)</h3>= protons + neutrons<br><span class="formula">A = Z + N</span></div>
+    <div class="card"><h3>Isotopes</h3>Atoms of the <b>same element</b> (same Z) with <b>different numbers of neutrons</b> (different A).</div>
+  </div>
+
+  <div class="card inter">
+    <h3>Atom Builder</h3>
+    <div class="builder">
+      <div>
+        <div class="counter"><span class="lbl"><i style="background:#ff6b81"></i>Protons</span><span class="ctl"><button data-p="-1">−</button><b id="cP">6</b><button data-p="1">+</button></span></div>
+        <div class="counter"><span class="lbl"><i style="background:#9aa5d6"></i>Neutrons</span><span class="ctl"><button data-n="-1">−</button><b id="cN">6</b><button data-n="1">+</button></span></div>
+        <div class="counter"><span class="lbl"><i style="background:#6ea8ff"></i>Electrons</span><span class="ctl"><button data-e="-1">−</button><b id="cE">6</b><button data-e="1">+</button></span></div>
+        <div class="center" style="margin-top:14px"><span class="nuclide nuclide-big" id="nuclide"></span></div>
+        <div class="info-grid" id="atomInfo"></div>
+      </div>
+      <svg class="sim" id="atomSvg" viewBox="0 0 360 360"></svg>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>The Isotopes of Hydrogen</h3>
+      <div class="grid3" id="hIsotopes"></div>
+      <p class="muted" style="font-size:.9rem">All three have 1 proton and 1 electron. Only the number of neutrons is different.</p>
+    </div>
+    <div class="card inter">
+      <h3>Practice: count the particles</h3>
+      <div class="center" style="font-size:3rem" id="pracNuclide"></div>
+      <div class="btn-row" style="justify-content:center">
+        <label class="inline">p⁺ <input type="number" id="pracP" style="width:70px"></label>
+        <label class="inline">n <input type="number" id="pracN" style="width:70px"></label>
+        <label class="inline">e⁻ <input type="number" id="pracE" style="width:70px"></label>
+      </div>
+      <div class="btn-row" style="justify-content:center"><button class="primary" id="pracCheck">Check</button><button id="pracNext">Next →</button></div>
+      <div class="feedback center" id="pracFb"></div>
+      <div class="note"><b>Tip:</b> p = Z, n = A − Z, e = Z − (charge). A neutral atom has e = p.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. PERIODIC TABLE ================= -->
+<section class="chapter" id="ptable">
+  <h2><span class="badge">5</span>The Modern Periodic Table</h2>
+  <p class="lead">Elements are arranged by increasing atomic number. <b>Periods</b> are the horizontal rows. <b>Groups</b> are the vertical columns, and elements in the same group have similar chemical properties.</p>
+  <div class="card inter">
+    <div class="btn-row" id="ptFilters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="metal">Metals</button>
+      <button data-f="nonmetal">Nonmetals (17)</button>
+      <button data-f="metalloid">Metalloids (8)</button>
+      <button data-f="alkali">Alkali metals (1A)</button>
+      <button data-f="alkaline">Alkaline earth (2A)</button>
+      <button data-f="halogen">Halogens (7A)</button>
+      <button data-f="noble">Noble gases (8A)</button>
+      <button data-f="diatomic">Diatomic elements</button>
+      <button data-f="ions" id="ptIonBtn">Show common ions</button>
+    </div>
+    <div class="ptable" id="ptGrid"></div>
+    <div class="el-panel" id="elPanel"><span class="muted">Click an element to see its details…</span></div>
+    <div class="legend"><span><i style="background:var(--metal)"></i>Metals: good conductors of heat &amp; electricity, most of the table</span><span><i style="background:var(--nonmetal)"></i>Nonmetals: poor conductors, only 17</span><span><i style="background:var(--metalloid)"></i>Metalloids: in between, only 8</span></div>
+  </div>
+  <div class="note">Only the <b>noble gases</b> exist as single atoms (<b>monatomic</b>). Seven elements exist as <b>diatomic molecules</b>: H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂.</div>
+</section>
+
+<!-- ================= 6. MOLECULES & IONS ================= -->
+<section class="chapter" id="molecules">
+  <h2><span class="badge">6</span>Molecules &amp; Ions</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Molecules</h3>
+      <p>A <b>molecule</b> is two or more atoms held together in a definite arrangement by chemical forces.</p>
+      <ul>
+        <li><b>Diatomic</b>: exactly 2 atoms. H₂, N₂, O₂, Br₂ (elements); HCl, CO (compounds)</li>
+        <li><b>Polyatomic</b>: more than 2 atoms. O₃, H₂O, NH₃, CH₄</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ions</h3>
+      <p>An <b>ion</b> is an atom or group of atoms with a net positive or negative charge.</p>
+      <ul>
+        <li><span class="pill cation">cation</span> positive. The neutral atom <b>loses</b> e⁻: Na (11p, 11e) → Na⁺ (11p, 10e)</li>
+        <li><span class="pill anion">anion</span> negative. The neutral atom <b>gains</b> e⁻: Cl (17p, 17e) → Cl⁻ (17p, 18e)</li>
+        <li><b>Monatomic</b> ion: one atom (Mg²⁺, Fe³⁺, Cl⁻, N³⁻)</li>
+        <li><b>Polyatomic</b> ion: more than one atom (OH⁻, CN⁻, NH₄⁺, NO₃⁻)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Sorting Game: classify each species</h3>
+    <div class="classify-target" id="clsTarget"></div>
+    <div class="btn-row" style="justify-content:center" id="clsButtons"></div>
+    <div class="feedback center" id="clsFb"></div>
+    <div class="bins" id="clsBins"></div>
+  </div>
+
+  <div class="card inter">
+    <h3>Ion Maker: lose or gain electrons</h3>
+    <div class="btn-row">
+      <select id="ionEl"></select>
+      <button id="ionLose">− Remove e⁻</button>
+      <button id="ionGain">+ Add e⁻</button>
+      <button id="ionResetBtn">Neutral</button>
+    </div>
+    <div class="grid2">
+      <div class="center"><span class="nuclide nuclide-big" id="ionNuclide"></span><div id="ionDesc" style="margin-top:8px"></div></div>
+      <div id="ionCounts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. FORMULAS ================= -->
+<section class="chapter" id="formulas">
+  <h2><span class="badge">7</span>Chemical Formulas</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Molecular formula</h3>
+      Shows the <b>exact number</b> of atoms of each element in one molecule.
+      <h3 style="margin-top:14px">Empirical formula</h3>
+      Shows the <b>simplest whole-number ratio</b> of the atoms. Divide all subscripts by their greatest common factor (HCF), just like 16 : 32 → 1 : 2.
+    </div>
+    <div class="card inter">
+      <h3>Empirical Formula Calculator</h3>
+      <div class="btn-row"><input type="text" id="empIn" value="C6H12O6" style="flex:1"><button class="primary" id="empGo">Simplify</button></div>
+      <div class="btn-row" id="empPresets"></div>
+      <div class="result" id="empOut"></div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Four Ways to Represent a Molecule</h3>
+    <div class="btn-row" id="modelMol"></div>
+    <div class="grid4" id="modelViews"></div>
+    <p class="muted" style="font-size:.9rem">(a) The <b>molecular formula</b> gives only the number of each kind of atom. (b) The <b>structural formula</b> shows how the atoms are connected. (c) The <b>ball-and-stick</b> model shows atoms as spheres and bonds as sticks. (d) The <b>space-filling</b> model shows the atoms but not the bonds. Models (c) and (d) show 3-D structure.</p>
+  </div>
+</section>
+
+<!-- ================= 8. IONIC ================= -->
+<section class="chapter" id="ionic">
+  <h2><span class="badge">8</span>Ionic Compounds</h2>
+  <div class="grid2">
+    <div class="card">
+      <ul>
+        <li>Made of <b>cations and anions</b>, usually a metal combined with a nonmetal.</li>
+        <li>The formula is usually the same as the <b>empirical formula</b>.</li>
+        <li>The charges in each formula unit must add up to <b>zero</b>.</li>
+        <li>The most reactive metals (Groups 1A, 2A) and the most reactive nonmetals (6A, 7A) combine to form ionic compounds.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The criss-cross rule</h3>
+      <p>The cation's subscript = the anion's charge, and the anion's subscript = the cation's charge. Then reduce to the simplest ratio.</p>
+      <div class="formula center" style="font-size:1.3rem">Al³⁺ + O²⁻ → Al₂O₃ &nbsp; <span class="muted">2(+3) + 3(−2) = 0</span></div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Ionic Compound Builder (Table 2.3 ions)</h3>
+    <div class="btn-row">
+      <label class="inline">Cation <select id="catSel"></select></label>
+      <label class="inline">Anion <select id="anSel"></select></label>
+      <button id="ionicRandom">🎲 Random</button>
+    </div>
+    <div class="result" id="ionicOut"></div>
+  </div>
+</section>
+
+<!-- ================= 9. NAMING ================= -->
+<section class="chapter" id="naming">
+  <h2><span class="badge">9</span>Chemical Nomenclature</h2>
+  <p class="lead">Click the boxes in the flowchart to see the naming rules for each type of compound.</p>
+
+  <div class="card inter">
+    <div class="flow">
+      <div class="node root">Compound</div>
+      <div class="branches">
+        <div class="branch">
+          <div class="node" data-r="r-ionic">Ionic</div>
+          <div class="desc">Cation: metal or NH₄⁺<br>Anion: monatomic or polyatomic</div>
+          <div class="sub">
+            <div>
+              <div class="node" data-r="r-one">Cation has only one charge</div>
+              <div class="desc">Alkali metal cations, alkaline earth cations, Ag⁺, Al³⁺, Cd²⁺, Zn²⁺</div>
+              <div class="rules" id="r-one"><ul><li>Name the metal first</li><li>Monatomic anion: add <b>"-ide"</b> to the root of the element name</li><li>Polyatomic anion: use the anion's name (Table 2.3)</li></ul><i>e.g. BaCl₂ barium chloride, KNO₃ potassium nitrate</i></div>
+            </div>
+            <div>
+              <div class="node" data-r="r-many">Cation has more than one charge</div>
+              <div class="desc">Other metal cations (transition metals)</div>
+              <div class="rules" id="r-many"><ul><li>Name the metal first</li><li>Give the metal's charge as a <b>Roman numeral in parentheses</b> (Stock system)</li><li>"-ide" for monatomic anions, or the polyatomic anion's name</li></ul><i>e.g. FeCl₃ iron(III) chloride</i></div>
+            </div>
+          </div>
+          <div class="rules" id="r-ionic">Name the <b>cation first</b>, then the <b>anion</b>.</div>
+        </div>
+        <div class="branch">
+          <div class="node" data-r="r-mol">Molecular</div>
+          <div class="desc">Binary compounds of nonmetals</div>
+          <div class="rules" id="r-mol"><ul><li>Use Greek <b>prefixes</b> for both elements ("mono-" is usually left off the first element)</li><li>Add <b>"-ide"</b> to the root of the second element</li></ul><i>e.g. N₂O₄ dinitrogen tetroxide</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Monatomic anions: the "-ide" ending (Table 2.2)</h3>
+      <table class="data" id="ideTable"></table>
+    </div>
+    <div class="card inter">
+      <h3>Transition Metals: Find the Metal's Charge</h3>
+      <div class="btn-row" id="tmButtons"></div>
+      <div class="result" id="tmOut"></div>
+      <div class="note">Older (classical) system: <b>-ic</b> for the higher charge and <b>-ous</b> for the lower charge.<br>Fe²⁺ ferrous / Fe³⁺ ferric · Cu⁺ cuprous / Cu²⁺ cupric</div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Molecular (Binary Nonmetal) Compound Namer</h3>
+    <div class="grid2">
+      <div>
+        <div class="btn-row">
+          <label class="inline">1st element <select id="m1"></select></label>
+          <label class="inline">× <select id="m1n"></select></label>
+        </div>
+        <div class="btn-row">
+          <label class="inline">2nd element <select id="m2"></select></label>
+          <label class="inline">× <select id="m2n"></select></label>
+        </div>
+        <div class="btn-row" id="molPresets"></div>
+        <div class="result" id="molOut"></div>
+      </div>
+      <div>
+        <table class="data" id="prefixTable"></table>
+        <div class="note">• "mono-" is left off the <b>first</b> element: PCl₃ = phosphorus trichloride.<br>• For oxides the final "a"/"o" of the prefix is dropped: N₂O₄ = dinitrogen tetr<b>oxide</b>, CO = carbon mon<b>oxide</b>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. ACIDS ================= -->
+<section class="chapter" id="acids">
+  <h2><span class="badge">10</span>Acids &amp; Bases</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Acid</h3>
+      A substance that gives <b>hydrogen ions (H⁺)</b> when dissolved in water.
+      <div class="note">HCl(g) is the pure substance <b>hydrogen chloride</b>. Dissolved in water (H₃O⁺ + Cl⁻) it is <b>hydrochloric acid</b>.<br>Anions ending in <b>"-ide"</b> form acids with the prefix <b>"hydro-"</b> and the ending <b>"-ic"</b>.</div>
+    </div>
+    <div class="card">
+      <h3>Base</h3>
+      A substance that gives <b>hydroxide ions (OH⁻)</b> when dissolved in water.
+      <table class="data" style="margin-top:10px">
+        <tr><td class="formula">NaOH</td><td>sodium hydroxide</td></tr>
+        <tr><td class="formula">KOH</td><td>potassium hydroxide</td></tr>
+        <tr><td class="formula">Ba(OH)₂</td><td>barium hydroxide</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Binary Acids: anion "-ide" → "hydro-…-ic acid" (Table 2.5)</h3>
+    <div class="btn-row" id="binButtons"></div>
+    <div class="btn-row"><button id="stateGas" class="on">Pure substance (g)</button><button id="stateAq">Dissolved in water (aq)</button></div>
+    <div class="result" id="binOut"></div>
+  </div>
+
+  <div class="card inter">
+    <h3>Oxoacids &amp; Oxoanions</h3>
+    <p class="muted">An <b>oxoacid</b> contains hydrogen, oxygen and one other (central) element, written H first, then the central atom, then O. Start from the reference <b>"-ic" acid</b> and add or remove O atoms. Pick a central element, then click a row:</p>
+    <div class="btn-row" id="oxoFam"></div>
+    <div class="grid2">
+      <div class="ladder" id="ladder"></div>
+      <div>
+        <div class="result" id="oxoOut"></div>
+        <table class="data" style="margin-top:12px">
+          <thead><tr><th>Change from "-ic" acid</th><th>Acid name</th><th>Anion name</th></tr></thead>
+          <tbody>
+            <tr><td>+1 O</td><td>per…ic acid</td><td>per…ate</td></tr>
+            <tr><td>reference</td><td>…ic acid</td><td>…ate</td></tr>
+            <tr><td>−1 O</td><td>…ous acid</td><td>…ite</td></tr>
+            <tr><td>−2 O</td><td>hypo…ous acid</td><td>hypo…ite</td></tr>
+          </tbody>
+        </table>
+        <div class="note">The parent acid for all the halogen oxoacids is <b>HXO₃</b> (halic acid, e.g. HClO₃ chloric, HBrO₃ bromic, HIO₃ iodic).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Removing H⁺ ions one at a time</h3>
+    <p class="muted">If only <b>some</b> of the H⁺ ions are removed, the anion's name must say how many H are left.</p>
+    <div class="btn-row" id="hrFam"></div>
+    <input type="range" id="hrSlider" min="0" max="3" value="0" step="1">
+    <div class="result center" id="hrOut"></div>
+  </div>
+</section>
+
+<!-- ================= 11. HYDRATES ================= -->
+<section class="chapter" id="hydrates">
+  <h2><span class="badge">11</span>Hydrates &amp; Common Names</h2>
+  <div class="grid2">
+    <div class="card inter">
+      <h3>Hydrate Namer</h3>
+      <p class="muted"><b>Hydrates</b> are compounds with a specific number of water molecules attached to them. Name = salt name + Greek prefix + "hydrate".</p>
+      <div class="btn-row">
+        <select id="hySalt"></select>
+        <label class="inline">· <select id="hyN"></select> H₂O</label>
+      </div>
+      <div class="result" id="hyOut"></div>
+    </div>
+    <div class="card inter">
+      <h3>CuSO₄·5H₂O: what heating does</h3>
+      <div class="hydrate-crystal" id="crystal"></div>
+      <div class="center big formula" id="crystalF"></div>
+      <div class="center muted" id="crystalN"></div>
+      <div class="btn-row" style="justify-content:center"><button id="heatBtn" class="primary">🔥 Heat (remove water)</button></div>
+    </div>
+  </div>
+
+  <div class="card inter">
+    <h3>Common vs Systematic Names (Table 2.7): click to flip</h3>
+    <div class="flip-grid" id="flipGrid"></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="chapter" id="quiz">
+  <h2><span class="badge">★</span>Final Quiz</h2>
+  <p class="lead">10 random questions from the whole chapter, different every time.</p>
+  <div class="card inter" id="quizCard"></div>
+</section>
+
+<footer>
+  Built from the lecture slides "Chapter 2 – Atoms, Molecules, and Ions" (content based on Chang, <i>Chemistry</i>, McGraw Hill). For study use only.
+</footer>
+</main>
+</div>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
